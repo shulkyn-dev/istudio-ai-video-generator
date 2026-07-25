@@ -1,0 +1,38 @@
+{
+  "1": {
+    "language": "Русский",
+    "duration": "1",
+    "aspectRatio": "16:9",
+    "voice": "elevenlabs",
+    "voiceName": "Charon",
+    "imageGen": "vertex",
+    "imageStyle": "Single full-frame 2D illustration in gritty graphic novel style. Clean medium black ink outlines, soft cel shading, subtle cross-hatching shadows. Muted desaturated earthy palette (beige, sand, olive, brown, dusty blue). Slight aged paper texture, light film grain. Semi-realistic proportions, expressive but restrained faces. Cinematic composition, natural lighting with soft volumetric rays when indoors. Detailed environment but not overcrowded. No split panels, no borders, no frames, no text, no subtitles, no UI elements. атмосферная, драматичная, историческая подача.",
+    "characterImage": "",
+    "useVeo": false,
+    "kenBurns": true,
+    "fadeTransitions": true,
+    "normalizeAudio": false,
+    "silenceRemoval": "Off",
+    "musicTrack": "None",
+    "musicVol": "0.1",
+    "dualAudioTracks": true,
+    "popWords": false,
+    "videoQuality": "high",
+    "subtitleSettings": {
+      "font": "Impact",
+      "fontSize": 80,
+      "color": "#FFFFFF",
+      "accentColor": "#FFD700",
+      "outlineColor": "#000000",
+      "outline": 3,
+      "shadow": 0,
+      "marginV": 140,
+      "position": 2,
+      "bold": false,
+      "italic": false,
+      "uppercase": true,
+      "popWords": true
+    },
+    "rules": "1. Фокусироваться на ключевых событиях и персонажах, опуская второстепенные детали. 2. Использовать исторически достоверные факты и данные, но адаптировать их для пиксельного формата. 3. Визуализировать сражения и события с помощью пиксельной графики, избегая излишней жестокости, но не умалчивая о последствиях войны. 4. Добавить текстовые вставки с информацией о датах, местах и исторических личностях в стиле игровых подсказок. 5. Использовать юмор для разбавления серьезности темы и привлечения внимания аудитории, но избегать неуместных шуток. 6. Обеспечить динамичный монтаж и переходы между сценами, используя визуальные эффекты и звуковые переходы. 7. Добавить интерактивные элементы, например, викторины, опросы, выбор решений, влияющих на сюжет, для вовлечения зрителей. 8. Использовать субтитры на нескольких языках для расширения аудитории. 9. Добавить пасхальные яйца и отсылки к другим играм и историческим событиям. 10. Провести A/B тестирование различных версий видео для оптимизации вовлеченности аудитории."
+  }
+}

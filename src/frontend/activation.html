@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IStudio — Активация</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fonts loaded via styles.css @font-face -->
+    <style>
+        @font-face {
+            font-family: 'Material Icons Round';
+            font-style: normal;
+            font-weight: 400;
+            src: url('fonts/material-icons-round.otf') format('opentype');
+        }
+
+        .material-icons-round {
+            font-family: 'Material Icons Round';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+        }
+    </style>
+    <style>
+        /* ═══════════════════════════════════════
+           Activation Screen — Premium Gold Glow
+        ═══════════════════════════════════════ */
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-20px) scale(1);
+            }
+        }
+
+        /* Title bar for activation */
+        .titlebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* Main activation container */
+        .activation-container {
+            position: relative;
+            z-index: 10;
+            width: 420px;
+            max-width: 90vw;
+        }
+
+        /* Logo */
+        .activation-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-glyph {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 24px;
+            color: #000;
+            box-shadow:
+                0 0 40px rgba(235, 203, 139, 0.3),
+                0 0 80px rgba(235, 203, 139, 0.15),
+                0 4px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 16px;
+            animation: logo-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logo-pulse {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 40px rgba(235, 203, 139, 0.3),
+                    0 0 80px rgba(235, 203, 139, 0.15),
+                    0 4px 20px rgba(0, 0, 0, 0.4);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 60px rgba(235, 203, 139, 0.4),
+                    0 0 120px rgba(235, 203, 139, 0.2),
+                    0 4px 30px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        .activation-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        .activation-subtitle {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        /* Card */
+        .activation-card {
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px solid rgba(235, 203, 139, 0.12);
+            border-radius: var(--radius-2xl);
+            padding: 32px;
+            backdrop-filter: blur(20px);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(235, 203, 139, 0.05);
+        }
+
+        /* Input fields */
+        .activation-field {
+            margin-bottom: 18px;
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+        }
+
+        .field-label .material-icons-round {
+            font-size: 16px;
+            color: var(--gold);
+            opacity: 0.7;
+        }
+
+        .activation-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: 'JetBrains Mono', 'Inter', monospace;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .activation-input:focus {
+            border-color: rgba(235, 203, 139, 0.4);
+            box-shadow:
+                0 0 0 3px rgba(235, 203, 139, 0.08),
+                0 0 20px rgba(235, 203, 139, 0.1);
+        }
+
+        .activation-input::placeholder {
+            color: var(--text-tertiary);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0;
+            font-size: 13px;
+        }
+
+        .activation-input.name-input,
+        .activation-input.telegram-input {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0;
+            font-size: 14px;
+        }
+
+        /* Error state */
+        .activation-input.error {
+            border-color: rgba(239, 68, 68, 0.5);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-4px);
+            }
+
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        /* Success state */
+        .activation-input.success {
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Activate button */
+        .activate-btn {
+            width: 100%;
+            padding: 16px 24px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+            color: #000;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+                0 4px 30px rgba(235, 203, 139, 0.25);
+        }
+
+        .activate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .activate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+                0 8px 40px rgba(235, 203, 139, 0.35),
+                0 0 60px rgba(235, 203, 139, 0.2);
+        }
+
+        .activate-btn:hover::before {
+            left: 100%;
+        }
+
+        .activate-btn:active {
+            transform: translateY(0);
+        }
+
+        .activate-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .activate-btn .btn-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .activate-btn.loading .spinner {
+            display: block;
+        }
+
+        .activate-btn.loading .btn-text {
+            display: none;
+        }
+
+        /* Status message */
+        .status-message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 14px;
+            min-height: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .status-message.error {
+            color: var(--danger);
+        }
+
+        .status-message.success {
+            color: var(--success);
+        }
+
+        /* Footer */
+        .activation-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 11px;
+            color: var(--text-tertiary);
+            opacity: 0.5;
+        }
+
+        /* Entry animation */
+        .activation-container {
+            animation: fade-in-up 0.8s ease-out;
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Key format hint */
+        .field-hint {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-glow"></div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Title Bar -->
+    <div class="titlebar pywebview-drag-region">
+        <div class="titlebar-logo">
+            <div class="logo-icon">IS</div>
+            <span class="titlebar-title">ISTUDIO</span>
+        </div>
+        <div class="titlebar-controls">
+            <button class="titlebar-btn" onclick="pyApi('minimize')" title="Свернуть">
+                <span class="material-icons-round">remove</span>
+            </button>
+            <button class="titlebar-btn close" onclick="pyApi('close_window')" title="Закрыть">
+                <span class="material-icons-round">close</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Activation Form -->
+    <div class="activation-container">
+
+        <!-- Logo -->
+        <div class="activation-logo">
+            <div class="logo-glyph">IS</div>
+            <div class="activation-title">ISTUDIO</div>
+            <div class="activation-subtitle">Профессиональная видео-студия</div>
+        </div>
+
+        <!-- Maintenance Message (hidden by default) -->
+        <div class="activation-card" id="maintenanceMessage" style="display:none; text-align:center;">
+            <div style="font-size:48px; margin-bottom:16px;">🔧</div>
+            <h2 style="font-size:18px; font-weight:700; color:var(--text-primary); margin-bottom:12px;">Технические работы</h2>
+            <p id="maintenanceText" style="font-size:14px; color:var(--text-secondary); line-height:1.5;">
+                Временные технические работы. Попробуйте позже.
+            </p>
+            <button class="activate-btn" style="margin-top:20px;" onclick="location.reload()">
+                <span class="btn-content">
+                    <span class="btn-text">🔄 Попробовать снова</span>
+                </span>
+            </button>
+        </div>
+
+        <!-- Form Card -->
+        <div class="activation-card" id="activationForm">
+
+            <!-- License Key -->
+            <div class="activation-field">
+                <label class="field-label">
+                    <span class="material-icons-round">vpn_key</span>
+                    Лицензионный ключ
+                </label>
+                <input type="text" id="licenseKey" class="activation-input" placeholder="GOLD-XXXX-XXXX-XXXX-XXXX"
+                    maxlength="24" autocomplete="off" spellcheck="false">
+                <div class="field-hint">Формат: GOLD-XXXX-XXXX-XXXX-XXXX</div>
+            </div>
+
+
+
+            <!-- Activate Button -->
+            <button class="activate-btn" id="activateBtn" onclick="activateLicense()">
+                <span class="btn-content">
+                    <div class="spinner"></div>
+                    <span class="btn-text">⚡ АКТИВИРОВАТЬ</span>
+                </span>
+            </button>
+
+            <!-- Status -->
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="activation-footer">
+            v2.0 &bull; Защищено лицензией &bull; goldwork.studio
+        </div>
+    </div>
+
+    <script>
+        // ── PyWebview API helper ──
+        function pyApi(method, ...args) {
+            if (window.pywebview && window.pywebview.api) {
+                return window.pywebview.api[method](...args);
+            }
+            return null;
+        }
+
+        // Wait for pywebview to be fully ready (with polling fallback)
+        function waitForApi(callback) {
+            if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.activate_license === 'function') {
+                callback();
+                return;
+            }
+            // Listen for the ready event
+            let resolved = false;
+            window.addEventListener('pywebviewready', function onReady() {
+                if (resolved) return;
+                resolved = true;
+                callback();
+            });
+            // Polling fallback in case event was missed
+            let attempts = 0;
+            const poll = setInterval(() => {
+                attempts++;
+                if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.activate_license === 'function') {
+                    clearInterval(poll);
+                    if (!resolved) {
+                        resolved = true;
+                        callback();
+                    }
+                }
+                if (attempts > 100) clearInterval(poll); // Stop after ~10s
+            }, 100);
+        }
+
+        // ── License Key Auto-Format ──
+        const keyInput = document.getElementById('licenseKey');
+
+        keyInput.addEventListener('input', function (e) {
+            let value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+            // Auto-add GOLD- prefix
+            if (value.length > 0 && !value.startsWith('GOLD')) {
+                // If user started typing without GOLD prefix, check if it's part of it
+                if ('GOLD'.startsWith(value)) {
+                    // User is typing G, GO, GOL, GOLD — let them continue
+                } else {
+                    value = 'GOLD' + value;
+                }
+            }
+
+            // Format with dashes: GOLD-XXXX-XXXX-XXXX-XXXX
+            let formatted = '';
+            let rawChars = value.replace(/-/g, '');
+
+            for (let i = 0; i < rawChars.length && i < 20; i++) {
+                if (i === 4 || i === 8 || i === 12 || i === 16) {
+                    formatted += '-';
+                }
+                formatted += rawChars[i];
+            }
+
+            this.value = formatted;
+
+            // Remove error state on input
+            this.classList.remove('error');
+            document.getElementById('statusMessage').textContent = '';
+            document.getElementById('statusMessage').className = 'status-message';
+        });
+
+        // ── Activation ──
+        async function activateLicense() {
+            const keyEl = document.getElementById('licenseKey');
+            const btn = document.getElementById('activateBtn');
+            const status = document.getElementById('statusMessage');
+
+            const key = keyEl.value.trim();
+
+            // Validate
+            if (!key || key.length < 24) {
+                keyEl.classList.add('error');
+                status.textContent = 'Введите лицензионный ключ';
+                status.className = 'status-message error';
+                return;
+            }
+
+            // Start loading
+            btn.classList.add('loading');
+            btn.disabled = true;
+            status.textContent = 'Подключение к серверу...';
+            status.className = 'status-message';
+
+            try {
+                const result = await pyApi('activate_license', key);
+
+                if (result) {
+                    const data = typeof result === 'string' ? JSON.parse(result) : result;
+
+                    if (data.success) {
+                        keyEl.classList.add('success');
+                        status.textContent = '✅ ' + (data.message || 'Лицензия активирована!');
+                        status.className = 'status-message success';
+
+                        // Transition to main UI after short delay
+                        setTimeout(() => {
+                            pyApi('go_to_main');
+                        }, 1500);
+                    } else {
+                        keyEl.classList.add('error');
+                        status.textContent = data.message || data.error || 'Ошибка активации';
+                        status.className = 'status-message error';
+
+                        btn.classList.remove('loading');
+                        btn.disabled = false;
+                    }
+                } else {
+                    status.textContent = 'Нет ответа от сервера';
+                    status.className = 'status-message error';
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                status.textContent = 'Ошибка: ' + err.message;
+                status.className = 'status-message error';
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+
+        // ── Enter key to submit ──
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                activateLicense();
+            }
+        });
+
+        // ── Particles ──
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (8 + Math.random() * 12) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.width = (1 + Math.random() * 2) + 'px';
+                p.style.height = p.style.width;
+                container.appendChild(p);
+            }
+        }
+
+        createParticles();
+
+        // ── Auto-focus + maintenance check ──
+        waitForApi(async () => {
+            try {
+                const raw = await pyApi('get_maintenance_status');
+                if (raw) {
+                    const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                    if (data.maintenance) {
+                        document.getElementById('activationForm').style.display = 'none';
+                        document.getElementById('maintenanceMessage').style.display = '';
+                        document.getElementById('maintenanceText').textContent = data.message || 'Временные технические работы. Попробуйте позже.';
+                        return;
+                    }
+                }
+            } catch (e) {}
+            document.getElementById('licenseKey').focus();
+        });
+    </script>
+</body>
+
+</html>

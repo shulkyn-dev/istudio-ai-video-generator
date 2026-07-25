@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>IStudio — Консоль</title>
+<style>
+    :root {
+        --bg: #0a0a0a;
+        --bg-panel: #111;
+        --bg-toolbar: rgba(20, 20, 20, 0.96);
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #d4d4d4;
+        --text-muted: rgba(212, 212, 212, 0.55);
+        --gold: #ebcb8b;
+        --gold-dim: rgba(235, 203, 139, 0.55);
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --success: #10b981;
+        --info: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+        margin: 0; padding: 0;
+        height: 100vh; width: 100vw;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+        overflow: hidden;
+        user-select: none;
+    }
+    body { display: flex; flex-direction: column; }
+
+    .toolbar {
+        flex: 0 0 auto;
+        display: flex; align-items: center; gap: 8px;
+        padding: 10px 14px;
+        background: var(--bg-toolbar);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(6px);
+    }
+    .toolbar .title {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 12px; font-weight: 600;
+        color: var(--gold-dim);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-right: 8px;
+    }
+    .toolbar .title .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+    }
+    .toolbar .counter {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-right: auto;
+        padding: 3px 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+    }
+    .toolbar button {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 6px 12px;
+        font-family: inherit;
+        font-size: 12px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .toolbar button:hover {
+        background: rgba(235, 203, 139, 0.08);
+        border-color: var(--gold-dim);
+        color: var(--gold);
+    }
+    .toolbar button.danger:hover {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: var(--danger);
+        color: var(--danger);
+    }
+    .search-bar {
+        flex: 0 0 auto;
+        display: none;
+        padding: 8px 14px;
+        background: var(--bg-panel);
+        border-bottom: 1px solid var(--border);
+    }
+    .search-bar.visible { display: block; }
+    .search-bar input {
+        width: 100%;
+        padding: 6px 10px;
+        font-family: inherit;
+        font-size: 12px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        outline: none;
+        user-select: text;
+    }
+    .search-bar input:focus {
+        border-color: var(--gold-dim);
+    }
+
+    .body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 12px 18px;
+        font-size: 12.5px;
+        line-height: 1.6;
+        user-select: text;
+    }
+    .body::-webkit-scrollbar { width: 10px; }
+    .body::-webkit-scrollbar-track { background: transparent; }
+    .body::-webkit-scrollbar-thumb {
+        background: rgba(235, 203, 139, 0.2);
+        border-radius: 5px;
+    }
+    .body::-webkit-scrollbar-thumb:hover {
+        background: rgba(235, 203, 139, 0.4);
+    }
+
+    .line {
+        white-space: pre-wrap;
+        word-break: break-word;
+        padding: 1px 0;
+    }
+    .line.filtered-out { display: none; }
+    .line.error { color: #ff8080; }
+    .line.warning { color: var(--warning); }
+    .line.success { color: var(--success); }
+    .line.info { color: var(--info); }
+
+    .empty {
+        color: var(--text-muted);
+        font-style: italic;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    .statusbar {
+        flex: 0 0 auto;
+        padding: 6px 14px;
+        font-size: 11px;
+        color: var(--text-muted);
+        background: var(--bg-panel);
+        border-top: 1px solid var(--border);
+        display: flex; gap: 16px;
+    }
+    .statusbar .sep { opacity: 0.4; }
+</style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="title">
+            <span class="dot"></span>
+            <span>Консоль</span>
+        </div>
+        <span class="counter" id="counter">0 строк</span>
+        <button onclick="toggleSearch()" title="Поиск по логу (Ctrl+F)">
+            <span>🔍</span><span>Поиск</span>
+        </button>
+        <button onclick="copyLog()" title="Скопировать в буфер обмена">
+            <span>📋</span><span>Скопировать</span>
+        </button>
+        <button onclick="saveLog()" title="Сохранить в .txt файл">
+            <span>💾</span><span>Сохранить .txt</span>
+        </button>
+        <button onclick="clearLog()" class="danger" title="Очистить лог в этом окне">
+            <span>🗑</span><span>Очистить</span>
+        </button>
+    </div>
+    <div class="search-bar" id="searchBar">
+        <input type="text" id="searchInput" placeholder="Фильтр по строкам... (Esc — закрыть)" />
+    </div>
+    <div class="body" id="body">
+        <div class="empty" id="emptyMsg">Лог пуст. Сообщения появятся здесь автоматически.</div>
+    </div>
+    <div class="statusbar">
+        <span id="statusReady">● Готов</span>
+        <span class="sep">|</span>
+        <span id="statusAutoscroll">Автопрокрутка: вкл</span>
+    </div>
+
+<script>
+    let autoScroll = true;
+    let lineCount = 0;
+
+    function _api() {
+        return (window.pywebview && window.pywebview.api) ? window.pywebview.api : null;
+    }
+
+    function _updateCounter() {
+        document.getElementById('counter').textContent = lineCount + ' строк';
+    }
+
+    function _emptyHide() {
+        const e = document.getElementById('emptyMsg');
+        if (e) e.remove();
+    }
+
+    function _applyFilter(line) {
+        const inp = document.getElementById('searchInput');
+        const bar = document.getElementById('searchBar');
+        if (!inp || !bar || !bar.classList.contains('visible')) return;
+        const q = (inp.value || '').toLowerCase();
+        if (q && !line.textContent.toLowerCase().includes(q)) {
+            line.classList.add('filtered-out');
+        }
+    }
+
+    function appendLog(msg, type) {
+        if (msg === undefined || msg === null) return;
+        _emptyHide();
+        const body = document.getElementById('body');
+        const line = document.createElement('div');
+        line.className = 'line' + (type ? ' ' + type : '');
+        line.textContent = String(msg);
+        body.appendChild(line);
+        _applyFilter(line);
+        lineCount++;
+        _updateCounter();
+        if (autoScroll) {
+            body.scrollTop = body.scrollHeight;
+        }
+    }
+
+    window.appendLog = appendLog;
+
+    function _bulkAppend(items) {
+        if (!Array.isArray(items) || items.length === 0) return;
+        for (const it of items) {
+            appendLog(it.msg, it.type);
+        }
+    }
+
+    window.__preloadLogs = _bulkAppend;
+
+    function clearLog() {
+        const body = document.getElementById('body');
+        body.innerHTML = '';
+        lineCount = 0;
+        _updateCounter();
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.id = 'emptyMsg';
+        empty.textContent = 'Лог очищен (только в этом окне).';
+        body.appendChild(empty);
+    }
+
+    function _allText() {
+        const body = document.getElementById('body');
+        return Array.from(body.querySelectorAll('.line'))
+            .map(l => l.textContent).join('\n');
+    }
+
+    function copyLog() {
+        const text = _allText();
+        if (!text) return;
+        try {
+            navigator.clipboard.writeText(text).then(
+                () => { _flash('Скопировано в буфер обмена'); },
+                () => { _flash('Не удалось скопировать'); }
+            );
+        } catch (e) {
+            _flash('Буфер обмена недоступен');
+        }
+    }
+
+    function saveLog() {
+        const text = _allText();
+        if (!text) { _flash('Лог пуст'); return; }
+        const api = _api();
+        if (!api || !api.console_window_save_log) {
+            _flash('Pywebview API недоступен');
+            return;
+        }
+        api.console_window_save_log(text).then(res => {
+            if (res && res.ok) _flash('Сохранено: ' + res.path);
+            else if (res && res.error === 'cancelled') {/* silent */}
+            else _flash('Ошибка: ' + (res && res.error ? res.error : 'неизвестно'));
+        }, err => {
+            _flash('Ошибка: ' + err);
+        });
+    }
+
+    function toggleSearch() {
+        const bar = document.getElementById('searchBar');
+        const inp = document.getElementById('searchInput');
+        const visible = bar.classList.toggle('visible');
+        if (visible) {
+            inp.focus(); inp.select();
+        } else {
+            inp.value = '';
+            _filterAll('');
+        }
+    }
+
+    function _filterAll(q) {
+        q = (q || '').toLowerCase();
+        document.querySelectorAll('.line').forEach(l => {
+            const match = !q || l.textContent.toLowerCase().includes(q);
+            l.classList.toggle('filtered-out', !match);
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+            e.preventDefault();
+            toggleSearch();
+            return;
+        }
+        if (e.key === 'Escape') {
+            const bar = document.getElementById('searchBar');
+            if (bar.classList.contains('visible')) {
+                toggleSearch();
+            }
+        }
+    });
+
+    document.addEventListener('input', (e) => {
+        if (e.target && e.target.id === 'searchInput') {
+            _filterAll(e.target.value);
+        }
+    });
+
+    const _body = document.getElementById('body');
+    _body.addEventListener('scroll', () => {
+        const nearBottom = _body.scrollHeight - _body.scrollTop - _body.clientHeight < 40;
+        if (autoScroll !== nearBottom) {
+            autoScroll = nearBottom;
+            document.getElementById('statusAutoscroll').textContent =
+                'Автопрокрутка: ' + (autoScroll ? 'вкл' : 'выкл');
+        }
+    });
+
+    let _flashTimer = null;
+    function _flash(text) {
+        const s = document.getElementById('statusReady');
+        if (!s) return;
+        s.textContent = '● ' + text;
+        if (_flashTimer) clearTimeout(_flashTimer);
+        _flashTimer = setTimeout(() => { s.textContent = '● Готов'; }, 2500);
+    }
+
+    function _requestPreload() {
+        const api = _api();
+        if (!api || !api.console_window_get_buffer) {
+            setTimeout(_requestPreload, 80);
+            return;
+        }
+        api.console_window_get_buffer().then(buf => {
+            if (Array.isArray(buf)) _bulkAppend(buf);
+        });
+    }
+    setTimeout(_requestPreload, 50);
+</script>
+</body>
+</html>
